@@ -1,6 +1,6 @@
 You may want to test your generated code after the OneLang compiler compiles it to various target languages. To make this possible you need a backend server which has the appropriate compilers and/or runtime environment installed and served via [server.py](https://github.com/koczkatamas/onelang/blob/master/server.py).
 
-## How to setup a compiler backend
+## How to setup the compiler backend
 
 Currently the compiler backend is tested on `Ubuntu 16.04` via WSL (Windows Subsystem for Linux) and `macOS 10.13`. It may work natively on Windows if every compiler is installed natively, but this was never tested.
 
@@ -29,6 +29,8 @@ It also requires the GSON library to be put into the `FastCompile/Java/lib/` lib
 The compiler backend can be run by executing `python server.py` (requires Python 2).
 
 This will provide the compiler backend HTTP server on the TCP port 8000.
+
+You can now use the compilers by passing the address of your server as the `server` parameter to `ide.onelang.io`. Eg. https://ide.onelang.io/?server=https://onecompiler.example.com
 
 ### In-memory compilation
 
