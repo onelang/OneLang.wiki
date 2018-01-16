@@ -1,5 +1,3 @@
-# Compiler backend
-
 You may want to test your generated code after the OneLang compiler compiles it to various target languages. To make this possible you need a backend server which has the appropriate compilers and/or runtime environment installed and served via [server.py](https://github.com/koczkatamas/onelang/blob/master/server.py).
 
 ## How to setup a compiler backend
