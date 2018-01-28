@@ -1,44 +1,40 @@
 You may want to test your generated code after the OneLang compiler compiles it to various target languages. To make this possible you need a backend server which has the appropriate compilers and/or runtime environment installed and served via [compiler_backend.py](https://github.com/koczkatamas/CompilerBackend/blob/master/compiler_backend.py).
 
+## Source repo & Docker image
+
+The source code of the Compiler backend can be found in the [CompilerBackend](https://github.com/koczkatamas/CompilerBackend) repository.
+
+The pre-built Docker image is available as [onelang/compilerbackend](https://hub.docker.com/r/onelang/compilerbackend/~/dockerfile/) on Docker Hub. This was automatically generated from the source repo.
+
 ## How to setup the compiler backend
 
 Currently the compiler backend is tested on `Ubuntu 16.04` via WSL (Windows Subsystem for Linux) and `macOS 10.13`.
 
-On `Ubuntu 16.04` the following packages has to be installed: `python`, `ruby`, `php`, `perl`, `default-jdk` (or any other JDK), `maven`, `mono-mcs`, `golang-go`, `clang`, `libicu-dev`
+The easiest way is to install the backend as a Docker container, but if you want to install it natively to your machines then please follow the instructions in the [Dockerfile in the source repo](https://github.com/koczkatamas/CompilerBackend/blob/master/Dockerfile).
 
-Also Swift 4.0 has to be installed:
+## How to run the compiler backend
 
-```bash
-wget https://swift.org/builds/swift-4.0-release/ubuntu1604/swift-4.0-RELEASE/swift-4.0-RELEASE-ubuntu16.04.tar.gz
-tar xzf swift-4.0-RELEASE-ubuntu16.04.tar.gz -C ~
-export PATH="~/swift-4.0-RELEASE-ubuntu16.04/usr/bin:$PATH"
-rm swift-4.0-RELEASE-ubuntu16.04.tar.gz
-```
+The compiler backend can be run by executing `./compiler_backend.py --localOnly` (requires Python 2).
 
-And the Java in-memory compiler has to be built:
+If you want to use the backend other than localhost (eg. on a publicly available server), then DO NOT pass `--localOnly`, so it will listen on `0.0.0.0` instead of `127.0.0.1`, but will also turn on authentication (see below).
 
-```bash
-cd onelang/FastCompile/Java
-mvn compile
-```
+This will provide a HTTP server on the TCP port 11111.
 
-It also requires the GSON library to be put into the `FastCompile/Java/lib/` library (sorry for this deploy method). The [compile.sh](https://github.com/koczkatamas/onelang/blob/master/compile.sh) tries to automatize this process.
-
-## Run the compiler backend
-
-The compiler backend can be run by executing `python server.py` (requires Python 2).
-
-This will provide the compiler backend HTTP server on the TCP port 8000.
-
-You can now use the compilers by passing the address of your server as the `server` parameter to `ide.onelang.io`. Eg. https://ide.onelang.io/?server=https://onecompiler.example.com
+You can now use the backend by passing the address of your server as the `server` parameter to `ide.onelang.io`. Eg. https://ide.onelang.io/?server=https://onecompiler.example.com
 
 ### In-memory compilation
 
-To make compilation faster, the following languages use in-memory compilation technology and provide their own HTTP server directly to the WebGUI:
-* `Java` (TCP 8001)
-* `TypeScript` / `JavaScript` (TCP 8002)
-* `PHP` (TCP 8003)
-* `Python` (TCP 8004)
-* `Ruby` (TCP 8005)
+To make compilation faster, C#, Java, PHP, Python, Ruby, JavaScript and TypeScript use in-memory compilation (provided by a continuously running process) which may cause unexpected result. You can disable this behavior by passing `--noInMemoryCompilation` to the `compiler_backend.py` script as command line argument.
 
-The implementation of these servers can be found in the [FastCompile](https://github.com/koczkatamas/onelang/tree/master/FastCompile) subfolder
+The implementation of these servers can be found in the [InMemoryCompilers](https://github.com/koczkatamas/CompilerBackend/tree/master/InMemoryCompilers) subfolder of the CompilerBackend repo.
+
+### Authentication & security
+
+Running the compiler backend comes with severe security risks as anybody who can access its interface (thus able to compile and run code on the machine), can hijack your whole machine and steal all your data, credentials, etc.
+
+Although the compiler backend contains various techniques to minimize the chance of such attack, no guarantees are provided and it's your call whether you run it or not.
+
+So here are a few recommendations security-wise:
+ - **use Docker or a VM to run the backend**: if something goes wrong, only your container / VM will be hijacked
+ - if you make the backend publicly available: put a **HTTPS reverse-proxy** in front of the backend and make sure it requires authentication (if you use the `--localOnly` parameter, then make sure you also use `--requireToken` parameter too)
+ - if you use the backend only locally, but you are in a **multi-user environment** (the machine is used by others than you) then use the `--requireToken` parameter
