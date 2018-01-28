@@ -1,8 +1,8 @@
-You may want to test your generated code after the OneLang compiler compiles it to various target languages. To make this possible you need a backend server which has the appropriate compilers and/or runtime environment installed and served via [server.py](https://github.com/koczkatamas/onelang/blob/master/server.py).
+You may want to test your generated code after the OneLang compiler compiles it to various target languages. To make this possible you need a backend server which has the appropriate compilers and/or runtime environment installed and served via [compiler_backend.py](https://github.com/koczkatamas/CompilerBackend/blob/master/compiler_backend.py).
 
 ## How to setup the compiler backend
 
-Currently the compiler backend is tested on `Ubuntu 16.04` via WSL (Windows Subsystem for Linux) and `macOS 10.13`. It may work natively on Windows if every compiler is installed natively, but this was never tested.
+Currently the compiler backend is tested on `Ubuntu 16.04` via WSL (Windows Subsystem for Linux) and `macOS 10.13`.
 
 On `Ubuntu 16.04` the following packages has to be installed: `python`, `ruby`, `php`, `perl`, `default-jdk` (or any other JDK), `maven`, `mono-mcs`, `golang-go`, `clang`, `libicu-dev`
 
