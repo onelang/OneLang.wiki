@@ -14,9 +14,13 @@ The easiest way is to install the backend as a Docker container, but if you want
 
 ## How to run the compiler backend
 
-The compiler backend can be run by executing `./compiler_backend.py --localOnly` (requires Python 2).
+This depends on your use-case (see the `Security` section for explanation):
 
-If you want to use the backend other than localhost (eg. on a publicly available server), then DO NOT pass `--localOnly`, so it will listen on `0.0.0.0` instead of `127.0.0.1`, but will also turn on authentication (see below).
+* I am using on the same (desktop) machine where I browse `ide.onelang.io` and I am the only user of the machine: `./compiler_backend.py --localOnly` (requires Python 2)
+* I am using on the same machine, but the machine is also used but others: `./compiler_backend.py --localOnly --requireToken`
+* I am installing it on a server: `./compiler_backend.py`.
+
+Without the `--localOnly` parameter, it will listen on `0.0.0.0` instead of `127.0.0.1`, but will also turn on authentication (see below).
 
 This will provide a HTTP server on the TCP port 11111.
 
@@ -36,5 +40,5 @@ Although the compiler backend contains various techniques to minimize the chance
 
 So here are a few recommendations security-wise:
  - **use Docker or a VM to run the backend**: if something goes wrong, only your container / VM will be hijacked
- - if you make the backend publicly available: put a **HTTPS reverse-proxy** in front of the backend and make sure it requires authentication (if you use the `--localOnly` parameter, then make sure you also use `--requireToken` parameter too)
+ - if you make the backend publicly available: put a **HTTPS reverse-proxy** in front of the backend and make sure it requires authentication (if you use the `--localOnly` parameter, then make sure you also use `--requireToken` parameter too). If you don't want to use HTTPS, then please make sure don't use your server on a public network (free WiFi, etc) as the authentication travels plaintext if you don't use HTTPS
  - if you use the backend only locally, but you are in a **multi-user environment** (the machine is used by others than you) then use the `--requireToken` parameter
