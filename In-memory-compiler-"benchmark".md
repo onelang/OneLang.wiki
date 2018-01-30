@@ -16,13 +16,13 @@ Also good to know that starting a new process in WSL is really slow. So the spee
 | Swift | 3857 ms (*) | 4799 ms | 1.25x |
 | C++ | 4669 ms (*) | 7793 ms | 1.7x |
 | Go | 1957 ms (*) | 4929 ms | 2.5x |
-| C# | 273 ms | 6002 ms | 22x |
-| Ruby | 33 ms | 769 ms | 23x |
-| Java | 284 ms | 7342 ms | 26x |
-| JavaScript | 38 ms | 1535 ms | 40x |
-| TypeScript | 176 ms | 7843 ms | 44.5x |
-| Python | 15 ms | 844 ms | 56x |
-| PHP | 19 ms | 1991 ms | 105x |
+| **C#** | 273 ms | 6002 ms | **22x** |
+| **Ruby** | 33 ms | 769 ms | **23x** |
+| **Java** | 284 ms | 7342 ms | **26x** |
+| **JavaScript** | 38 ms | 1535 ms | **40x** |
+| **TypeScript** | 176 ms | 7843 ms | **44x** |
+| **Python** | 15 ms | 844 ms | **56x** |
+| **PHP** | 19 ms | 1991 ms | **105x** |
 
 </center>
 
