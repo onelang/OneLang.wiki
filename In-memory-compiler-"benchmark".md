@@ -1,6 +1,6 @@
 This is not really a good benchmark of the in-memory compilers, but at least it gives a glance into where it helps.
 
-Testing method: I used my WSL on my Windows 10 machine.
+Testing method: I used Ubuntu 16.04 WSL on my Windows 10 machine.
 * with in-memory compilers measurements: ran `./compiler_backend.py`, opened `http://127.0.0.1:8000/` with the [HelloWorld input](https://github.com/koczkatamas/onelang/blob/master/input/HelloWorld.ts) and modified some value 7 times. I threw out the first two results (warmup) and took an average about the other measurements
 * without in-memory compilers measurements: ran `./compiler_backend.py --noInMemoryCompilation` instead, everything else was as previously
 
