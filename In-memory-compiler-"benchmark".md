@@ -1,7 +1,7 @@
 This is not really a good benchmark of the in-memory compilers, but at least it gives a glance into where it helps.
 
 Testing method: I used Ubuntu 16.04 WSL on my Windows 10 machine.
-* for in-memory compilation measurements I ran `./compiler_backend.py`, opened `http://127.0.0.1:8000/` with the [HelloWorld input](https://github.com/koczkatamas/onelang/blob/master/input/HelloWorld.ts) and modified one of the constant values 7 times. I threw out the first two results (warmup) and took an average about the other measurements
+* for in-memory compilation measurements I ran `./compiler_backend.py`, opened `http://127.0.0.1:8000/` with the [HelloWorld input](https://github.com/koczkatamas/onelang/blob/master/input/HelloWorld.ts) and modified one of the constant values 7 times. I threw out the first two results (warmup) and took the average of the other 5 measurements
 * for normal compilation measurements I ran `./compiler_backend.py --noInMemoryCompilation` instead, everything else was the same as previously
 
 There are a lot of problems with this of course, for example the browser only opens 6 TCP connections at once, but this does not count into the compilation time actually, and of course running 6 compilers at the same time wants to use more than 100% CPU, so they will slow down each other.
