@@ -42,9 +42,9 @@ There is no documentation, nor tests.
 
 ## When will it be done?
 
-**Maybe never.** Even if we assume that _done_ can be defined in some way at all. OneLang is fun experiment of mine, but I don't have intentions to _finish it at any cost_. As it is a hobby project, I especially don't want to make myself keep any deadlines.
+**Maybe never.** Even if we assume that _done_ can be defined in some way at all. OneLang is fun experiment of mine, but I don't have intentions to _finish it at any cost_. Actually if the project does not find a few core contributors and/or financial support, then I will probably stop developing it.
 
-If you want to see OneLang in production then I would consider supporting the project (see next question).
+If you want to see OneLang in production then I would **consider supporting the project** (see the next section).
 
 ## Do you need help? Can I help you?
 
