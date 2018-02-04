@@ -1,12 +1,12 @@
 # Frequently asked questions
 
 ## Table of Contents
-* [Why doesn't my code compile / works differently than expected?](#user-content-why-doesnt-my-code-compile--works-differently-than-expected)
-* [Why doesn't OneLang accept my syntactically correct source code?](#user-content-why-doesnt-onelang-accept-my-syntactically-correct-source-code)
-* [What is the stability / maturity of the project?](#user-content-what-is-the-stability--maturity-of-the-project)
-* [Where is the documentation?](#user-content-where-is-the-documentation)
-* [When will it be done?](#user-content-when-will-it-be-done)
-* [Do you need help? Can I help you?](#user-content-do-you-need-help-can-i-help-you)
+* [Why doesn't my code compile / works differently than expected?](#why-doesnt-my-code-compile--works-differently-than-expected)
+* [Why doesn't OneLang accept my syntactically correct source code?](#why-doesnt-onelang-accept-my-syntactically-correct-source-code)
+* [What is the stability / maturity of the project?](#what-is-the-stability--maturity-of-the-project)
+* [Where is the documentation?](#where-is-the-documentation)
+* [When will it be done?](#when-will-it-be-done)
+* [Do you need help? Can I help you?](#do-you-need-help-can-i-help-you)
 
 ## Why doesn't my code compile / works differently than expected?
 
