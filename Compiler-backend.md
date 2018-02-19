@@ -16,9 +16,9 @@ The easiest way is to install the backend as a Docker container, but if you want
 
 This depends on your use-case (see the `Security` section for explanation):
 
-* I am using on the same (desktop) machine where I browse `ide.onelang.io` and I am the only user of the machine: `./compiler_backend.py --localOnly` (requires Python 2)
-* I am using on the same machine, but the machine is also used but others: `./compiler_backend.py --localOnly --requireToken`
-* I am installing it on a server: `./compiler_backend.py`.
+* running the backend on the same (desktop) machine from which you browse `ide.onelang.io` and you're the only user of the machine: `./compiler_backend.py --localOnly` (requires Python 2)
+* running the backend on the same machine, but the machine is also used but others: `./compiler_backend.py --localOnly --requireToken`
+* installing it on a server: `./compiler_backend.py`.
 
 Without the `--localOnly` parameter, it will listen on `0.0.0.0` instead of `127.0.0.1`, but will also turn on authentication (see below).
 
@@ -36,9 +36,9 @@ The implementation of these servers can be found in the [InMemoryCompilers](http
 
 Running the compiler backend comes with severe security risks as anybody who can access its interface (thus able to compile and run code on the machine), can hijack your whole machine and steal all your data, credentials, etc.
 
-Although the compiler backend contains various techniques to minimize the chance of such attack, no guarantees are provided and it's your call whether you run it or not.
+Although the compiler backend contains various techniques to minimize the chance of such attacks, no guarantees are provided and it's your call whether you run it or not.
 
 So here are a few recommendations security-wise:
  - **use Docker or a VM to run the backend**: if something goes wrong, only your container / VM will be hijacked
- - if you make the backend publicly available: put a **HTTPS reverse-proxy** in front of the backend and make sure it requires authentication (if you use the `--localOnly` parameter, then make sure you also use `--requireToken` parameter too). If you don't want to use HTTPS, then please make sure don't use your server on a public network (free WiFi, etc) as the authentication travels plaintext if you don't use HTTPS
- - if you use the backend only locally, but you are in a **multi-user environment** (the machine is used by others than you) then use the `--requireToken` parameter
+ - if you make the backend publicly available: put a **HTTPS reverse-proxy** in front of the backend and make sure it requires authentication (if you use the `--localOnly` parameter, then make sure you also use `--requireToken` parameter too). If you don't want to use HTTPS, then please make sure you don't use your server on a public network (free WiFi, etc) as the credentials travel in plaintext if you don't use HTTPS
+ - if you use the backend only locally, but you are in a **multi-user environment** (the machine is used by others) then use the `--requireToken` parameter
