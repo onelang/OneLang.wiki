@@ -17,7 +17,7 @@ The easiest way is to install the backend as a Docker container, but if you want
 This depends on your use-case (see the `Security` section for explanation):
 
 * running the backend on the same (desktop) machine from which you browse `ide.onelang.io` and you're the only user of the machine: `./compiler_backend.py --localOnly` (requires Python 2)
-* running the backend on the same machine, but the machine is also used but others: `./compiler_backend.py --localOnly --requireToken`
+* running the backend on the same machine, but the machine is also used by others: `./compiler_backend.py --localOnly --requireToken`
 * installing it on a server: `./compiler_backend.py`.
 
 Without the `--localOnly` parameter, it will listen on `0.0.0.0` instead of `127.0.0.1`, but will also turn on authentication (see below).
