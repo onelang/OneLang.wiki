@@ -1,0 +1,1 @@
+This page was extended and moved [here](https://github.com/koczkatamas/onelang/wiki/OneLang-vs.-Haxe-vs.-Progsbase-comparison).
